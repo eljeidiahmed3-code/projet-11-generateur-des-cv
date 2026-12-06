@@ -1,0 +1,69 @@
+:root{--ink:#1c2433;--muted:#667085;--line:#dde2ea;--bg:#eef1f6;--acc:#1e4d8c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{margin:0;font:700 1.2rem Georgia,serif}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;padding:8px 14px;background:var(--acc);color:#fff}
+button:hover{filter:brightness(1.12)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.small{padding:4px 10px;font-size:.8rem}
+main{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:20px;padding:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 18px 18px;max-height:calc(100vh - 100px);overflow:auto}
+h2{font:700 1rem Georgia,serif;color:var(--acc);margin:20px 0 8px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+input,textarea,select{width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:#fff}
+input[type=color]{padding:2px;height:38px}
+input[type=file]{padding:6px}
+input.invalid{border-color:#c62828;background:#fff5f5}
+.err{display:none;color:#c62828;font-size:.78rem}
+input.invalid+.err{display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{position:relative;border:1px dashed var(--line);border-radius:6px;padding:10px 10px 2px;margin-bottom:10px}
+.item .del{position:absolute;top:6px;right:6px;padding:2px 8px;background:#fde8e8;color:#b42318}
+.add{width:100%;background:transparent;color:var(--acc);border:1px dashed var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{background:#e3ecf8;color:#173b6c;border-radius:99px;padding:2px 4px 2px 12px;font-size:.82rem}
+.tags b{cursor:pointer;margin-left:4px;padding:0 6px}
+.preview{position:sticky;top:70px;overflow:auto}
+
+/* ---- CV (format A4) ---- */
+.cv{--c:#1e4d8c;width:794px;min-height:1123px;background:#fff;color:#222;font-size:13px;box-shadow:0 6px 24px #1c243322;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cv p{margin:4px 0;white-space:pre-line}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{margin:2px 0;overflow-wrap:anywhere}
+.cv h1{margin:0;font:700 30px Georgia,serif;color:var(--c)}
+.cv .titre{font-size:16px;color:#555}
+.cv h3{margin:18px 0 6px;font:700 14px Georgia,serif;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:3px}
+.cv .head{display:flex;gap:20px;align-items:center;padding:32px 36px 14px}
+.cv .head img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--c)}
+.cv .cols{padding:0 36px 32px}
+.cv .tl{margin-bottom:10px}
+.cv .tl b{display:block}
+.cv .tl i{color:#777}
+/* classique */
+.cv.classique .cols{display:flex;flex-direction:column-reverse}
+.cv.classique aside ul{display:flex;flex-wrap:wrap;gap:2px 16px}
+/* moderne */
+.cv.moderne .head{background:var(--c);color:#fff}
+.cv.moderne h1{color:#fff}
+.cv.moderne .titre{color:#ffffffcc}
+.cv.moderne .head img{border-color:#fff}
+.cv.moderne .cols{display:grid;grid-template-columns:1fr 2.2fr;gap:28px}
+/* latéral */
+.cv.lateral .cols{display:grid;grid-template-columns:250px 1fr;padding:0;min-height:900px}
+.cv.lateral aside{background:var(--c);color:#fff;padding:4px 22px 24px}
+.cv.lateral aside h3{color:#fff;border-color:#ffffff88}
+.cv.lateral main-col{display:block}
+.cv.lateral .body{padding:0 36px}
+
+@media(max-width:900px){main{grid-template-columns:1fr}.panel{max-height:none}.preview{position:static}}
+@media print{
+  body{background:#fff}
+  .top,.panel{display:none}
+  main{display:block;padding:0}
+  .preview{position:static;overflow:visible}
+  .cv{box-shadow:none;width:100%;zoom:1!important}
+  @page{size:A4;margin:0}
+}

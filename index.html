@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de CV dynamique</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Générateur de CV</h1>
+  <div class="actions">
+    <button type="button" id="btnSample" class="ghost">Exemple</button>
+    <button type="button" id="btnReset" class="ghost">Vider</button>
+    <button type="button" id="btnPrint">Imprimer / PDF</button>
+  </div>
+</header>
+
+<main>
+  <form id="form" class="panel" autocomplete="off">
+    <section>
+      <h2>Identité</h2>
+      <label>Nom complet<input data-key="nom" placeholder="Prénom Nom"></label>
+      <label>Titre professionnel<input data-key="titre" placeholder="Développeur Web Front-End"></label>
+      <label>Photo
+        <input type="file" id="photo" accept="image/*">
+      </label>
+      <button type="button" id="rmPhoto" class="ghost small">Retirer la photo</button>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <label>Email<input data-key="email" type="email" placeholder="nom@mail.com"><small class="err">Format attendu : nom@domaine.com</small></label>
+      <label>Téléphone<input data-key="tel" placeholder="+216 20 123 456"><small class="err">8 à 15 chiffres (le + est accepté)</small></label>
+      <label>Adresse<input data-key="adresse" placeholder="Sfax, Tunisie"></label>
+    </section>
+
+    <section>
+      <h2>Profil</h2>
+      <label>Résumé<textarea data-key="resume" rows="4" placeholder="Parlez de vous en 2 ou 3 phrases"></textarea></label>
+    </section>
+
+    <section>
+      <h2>Expériences</h2>
+      <div id="exps"></div>
+      <button type="button" class="add" data-add="exps">+ Ajouter une expérience</button>
+    </section>
+
+    <section>
+      <h2>Formations</h2>
+      <div id="edus"></div>
+      <button type="button" class="add" data-add="edus">+ Ajouter une formation</button>
+    </section>
+
+    <section>
+      <h2>Compétences</h2>
+      <input data-tagin="skills" placeholder="Tapez une compétence puis Entrée">
+      <div class="tags" data-tags="skills"></div>
+      <h2>Langues</h2>
+      <input data-tagin="langs" placeholder="Ex : Français (courant) puis Entrée">
+      <div class="tags" data-tags="langs"></div>
+      <h2>Loisirs</h2>
+      <input data-tagin="hobbies" placeholder="Ex : Football puis Entrée">
+      <div class="tags" data-tags="hobbies"></div>
+    </section>
+
+    <section>
+      <h2>Apparence</h2>
+      <div class="row">
+        <label>Modèle
+          <select data-key="template">
+            <option value="classique">Classique</option>
+            <option value="moderne">Moderne</option>
+            <option value="lateral">Latéral</option>
+          </select>
+        </label>
+        <label>Couleur<input type="color" data-key="couleur"></label>
+      </div>
+    </section>
+  </form>
+
+  <div class="preview"><article id="cv" class="cv"></article></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
