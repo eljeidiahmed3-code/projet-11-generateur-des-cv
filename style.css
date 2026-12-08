@@ -55,8 +55,17 @@ input.invalid+.err{display:block}
 .cv.lateral .cols{display:grid;grid-template-columns:250px 1fr;padding:0;min-height:900px}
 .cv.lateral aside{background:var(--c);color:#fff;padding:4px 22px 24px}
 .cv.lateral aside h3{color:#fff;border-color:#ffffff88}
-.cv.lateral main-col{display:block}
 .cv.lateral .body{padding:0 36px}
+
+/* ---- Animations ---- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.item{animation:fadeUp .25s ease both}                 /* nouvelle expérience / formation */
+button{transition:filter .15s,transform .1s}
+button:active{transform:scale(.97)}
+input,select,textarea{transition:border-color .2s,background-color .2s}
+.tags b{transition:color .15s}
+.tags b:hover{color:#c62828}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media(max-width:900px){main{grid-template-columns:1fr}.panel{max-height:none}.preview{position:static}}
 @media print{

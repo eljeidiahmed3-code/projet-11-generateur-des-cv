@@ -82,6 +82,13 @@ function render() {
     </div>`;
   fit();
 }
+// Animation d'entrée du CV (au chargement, changement de modèle, exemple).
+// On anime l'élément #cv lui-même : il n'est jamais recréé, donc pas de clignotement à chaque frappe.
+function playAnim() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $('#cv').animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 500, easing: 'ease-out' });
+}
 function fit() { $('#cv').style.zoom = Math.min(1, ($('.preview').clientWidth - 4) / 794); }
 
 function update() { collect(); validate(); render(); save(); }
@@ -119,12 +126,13 @@ $('#photo').addEventListener('change', e => {      // photo recadrée en carré 
 });
 $('#rmPhoto').addEventListener('click', () => { data.photo = ''; $('#photo').value = ''; update(); });
 
-$('#btnSample').addEventListener('click', () => { data = sample(); fill(); update(); });
+$('#btnSample').addEventListener('click', () => { data = sample(); fill(); update(); playAnim(); });
 $('#btnReset').addEventListener('click', () => { if (confirm('Effacer tout le CV ?')) { data = empty(); fill(); update(); } });
+$('[data-key=template]').addEventListener('change', playAnim);
 $('#btnPrint').addEventListener('click', () => window.print());
 
 addEventListener('resize', fit);
 addEventListener('beforeprint', () => $('#cv').style.zoom = 1);
 addEventListener('afterprint', fit);
 
-fill(); update();
+fill(); update(); playAnim();
